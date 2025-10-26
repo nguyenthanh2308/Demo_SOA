@@ -1,0 +1,149 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\MSI\\source\\SOA\\DemoGK\\LibHub.Users.API\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8BD878B1-461C-4597-9E33-EA9E3BD5DF85}|LibHub.Users.API\\LibHub.Users.API.csproj|c:\\users\\msi\\source\\soa\\demogk\\libhub.users.api\\libhub.users.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8BD878B1-461C-4597-9E33-EA9E3BD5DF85}|LibHub.Users.API\\LibHub.Users.API.csproj|solutionrelative:libhub.users.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8BD878B1-461C-4597-9E33-EA9E3BD5DF85}|LibHub.Users.API\\LibHub.Users.API.csproj|c:\\users\\msi\\source\\soa\\demogk\\libhub.users.api\\libhub.users.api\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8BD878B1-461C-4597-9E33-EA9E3BD5DF85}|LibHub.Users.API\\LibHub.Users.API.csproj|solutionrelative:libhub.users.api\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8BD878B1-461C-4597-9E33-EA9E3BD5DF85}|LibHub.Users.API\\LibHub.Users.API.csproj|c:\\users\\msi\\source\\soa\\demogk\\libhub.users.api\\libhub.users.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8BD878B1-461C-4597-9E33-EA9E3BD5DF85}|LibHub.Users.API\\LibHub.Users.API.csproj|solutionrelative:libhub.users.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8BD878B1-461C-4597-9E33-EA9E3BD5DF85}|LibHub.Users.API\\LibHub.Users.API.csproj|c:\\users\\msi\\source\\soa\\demogk\\libhub.users.api\\libhub.users.api\\services\\jwtservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8BD878B1-461C-4597-9E33-EA9E3BD5DF85}|LibHub.Users.API\\LibHub.Users.API.csproj|solutionrelative:libhub.users.api\\services\\jwtservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8BD878B1-461C-4597-9E33-EA9E3BD5DF85}|LibHub.Users.API\\LibHub.Users.API.csproj|c:\\users\\msi\\source\\soa\\demogk\\libhub.users.api\\libhub.users.api\\dtos\\authdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8BD878B1-461C-4597-9E33-EA9E3BD5DF85}|LibHub.Users.API\\LibHub.Users.API.csproj|solutionrelative:libhub.users.api\\dtos\\authdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8BD878B1-461C-4597-9E33-EA9E3BD5DF85}|LibHub.Users.API\\LibHub.Users.API.csproj|c:\\users\\msi\\source\\soa\\demogk\\libhub.users.api\\libhub.users.api\\data\\usersdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8BD878B1-461C-4597-9E33-EA9E3BD5DF85}|LibHub.Users.API\\LibHub.Users.API.csproj|solutionrelative:libhub.users.api\\data\\usersdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8BD878B1-461C-4597-9E33-EA9E3BD5DF85}|LibHub.Users.API\\LibHub.Users.API.csproj|c:\\users\\msi\\source\\soa\\demogk\\libhub.users.api\\libhub.users.api\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8BD878B1-461C-4597-9E33-EA9E3BD5DF85}|LibHub.Users.API\\LibHub.Users.API.csproj|solutionrelative:libhub.users.api\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8BD878B1-461C-4597-9E33-EA9E3BD5DF85}|LibHub.Users.API\\LibHub.Users.API.csproj|c:\\users\\msi\\source\\soa\\demogk\\libhub.users.api\\libhub.users.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{8BD878B1-461C-4597-9E33-EA9E3BD5DF85}|LibHub.Users.API\\LibHub.Users.API.csproj|solutionrelative:libhub.users.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\source\\SOA\\DemoGK\\LibHub.Users.API\\LibHub.Users.API\\Program.cs",
+              "RelativeDocumentMoniker": "LibHub.Users.API\\Program.cs",
+              "ToolTip": "C:\\Users\\MSI\\source\\SOA\\DemoGK\\LibHub.Users.API\\LibHub.Users.API\\Program.cs",
+              "RelativeToolTip": "LibHub.Users.API\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADEAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-26T00:46:57.187Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "UsersController.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\source\\SOA\\DemoGK\\LibHub.Users.API\\LibHub.Users.API\\Controllers\\UsersController.cs",
+              "RelativeDocumentMoniker": "LibHub.Users.API\\Controllers\\UsersController.cs",
+              "ToolTip": "C:\\Users\\MSI\\source\\SOA\\DemoGK\\LibHub.Users.API\\LibHub.Users.API\\Controllers\\UsersController.cs",
+              "RelativeToolTip": "LibHub.Users.API\\Controllers\\UsersController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-26T00:46:42.901Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\source\\SOA\\DemoGK\\LibHub.Users.API\\LibHub.Users.API\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "LibHub.Users.API\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\MSI\\source\\SOA\\DemoGK\\LibHub.Users.API\\LibHub.Users.API\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "LibHub.Users.API\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-26T00:46:13.823Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "JwtService.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\source\\SOA\\DemoGK\\LibHub.Users.API\\LibHub.Users.API\\Services\\JwtService.cs",
+              "RelativeDocumentMoniker": "LibHub.Users.API\\Services\\JwtService.cs",
+              "ToolTip": "C:\\Users\\MSI\\source\\SOA\\DemoGK\\LibHub.Users.API\\LibHub.Users.API\\Services\\JwtService.cs",
+              "RelativeToolTip": "LibHub.Users.API\\Services\\JwtService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-26T00:44:27.926Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AuthDtos.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\source\\SOA\\DemoGK\\LibHub.Users.API\\LibHub.Users.API\\DTOs\\AuthDtos.cs",
+              "RelativeDocumentMoniker": "LibHub.Users.API\\DTOs\\AuthDtos.cs",
+              "ToolTip": "C:\\Users\\MSI\\source\\SOA\\DemoGK\\LibHub.Users.API\\LibHub.Users.API\\DTOs\\AuthDtos.cs",
+              "RelativeToolTip": "LibHub.Users.API\\DTOs\\AuthDtos.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-26T00:43:46.194Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "UsersDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\source\\SOA\\DemoGK\\LibHub.Users.API\\LibHub.Users.API\\Data\\UsersDbContext.cs",
+              "RelativeDocumentMoniker": "LibHub.Users.API\\Data\\UsersDbContext.cs",
+              "ToolTip": "C:\\Users\\MSI\\source\\SOA\\DemoGK\\LibHub.Users.API\\LibHub.Users.API\\Data\\UsersDbContext.cs",
+              "RelativeToolTip": "LibHub.Users.API\\Data\\UsersDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-26T00:43:12.711Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\source\\SOA\\DemoGK\\LibHub.Users.API\\LibHub.Users.API\\Models\\User.cs",
+              "RelativeDocumentMoniker": "LibHub.Users.API\\Models\\User.cs",
+              "ToolTip": "C:\\Users\\MSI\\source\\SOA\\DemoGK\\LibHub.Users.API\\LibHub.Users.API\\Models\\User.cs",
+              "RelativeToolTip": "LibHub.Users.API\\Models\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-26T00:42:38.716Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\MSI\\source\\SOA\\DemoGK\\LibHub.Users.API\\LibHub.Users.API\\appsettings.json",
+              "RelativeDocumentMoniker": "LibHub.Users.API\\appsettings.json",
+              "ToolTip": "C:\\Users\\MSI\\source\\SOA\\DemoGK\\LibHub.Users.API\\LibHub.Users.API\\appsettings.json",
+              "RelativeToolTip": "LibHub.Users.API\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-10-26T00:39:16.726Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

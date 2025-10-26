@@ -1,0 +1,115 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>LibHub - Trang chủ</title>
+    <link rel="stylesheet" href="ui.css" />
+</head>
+<body>
+    <header class="header"><div class="container" id="nav"></div></header>
+    <main class="container">
+        <h1>Trang chủ</h1>
+
+        <section class="card">
+            <div class="row">
+                <input id="q" placeholder="Tìm theo tiêu đề / tác giả / ISBN" />
+                <button id="btnSearch" class="primary">Tìm kiếm</button>
+                <button id="btnRefresh">Làm mới</button>
+            </div>
+        </section>
+
+        <div class="grid">
+            <section class="card">
+                <h2>Kết quả</h2>
+                <div id="list" class="list"></div>
+            </section>
+
+            <section class="card">
+                <div class="row" style="justify-content:space-between;align-items:center">
+                    <h2 style="margin:0">Chi tiết sách</h2>
+                    <div id="actions" style="display:none">
+                        <button id="btnBorrow" class="primary">Mượn</button>
+                    </div>
+                </div>
+                <div id="detail" class="muted">Chọn một tựa sách để xem chi tiết…</div>
+                <p id="msg" class="muted" style="margin-top:8px"></p>
+            </section>
+        </div>
+    </main>
+
+    <script type="module">
+        import { books, loans } from "./api.js";
+        import { requireAuth, renderNavbar } from "./auth.js";
+        renderNavbar(document.getElementById("nav"));
+        const me = requireAuth(); if (!me) throw new Error();
+
+        const q = document.getElementById("q");
+        const listEl = document.getElementById("list");
+        const detailEl = document.getElementById("detail");
+        const actionsEl = document.getElementById("actions");
+        const msg = document.getElementById("msg");
+        let currentBook = null;
+
+        async function loadList() {
+            const query = q.value.trim();
+            const data = await books(`/books/search?q=${encodeURIComponent(query)}`);
+            listEl.innerHTML = "";
+            if (!data.length) { listEl.innerHTML = `<div class="muted">Không có sách.</div>`; return; }
+            for (const b of data) {
+                const it = document.createElement("div");
+                it.className = "item";
+                const badge = b.available > 0 ? `<span class="badge ok">${b.available}/${b.total} available</span>` :
+                    `<span class="badge warn">0/${b.total} available</span>`;
+                it.innerHTML = `<div><b>${b.title}</b> — ${b.author} | ISBN: ${b.isbn} ${badge}</div>`;
+                it.onclick = () => showDetail(b.id);
+                listEl.appendChild(it);
+            }
+        }
+
+        async function showDetail(id) {
+            msg.textContent = "";
+            const b = await books(`/books/${id}`);
+            currentBook = b;
+            const copiesHtml = b.copies.map(c => `<div>- Copy #${c.id}: <span class="badge ${c.status === "Available" ? "ok" : "warn"}">${c.status}</span></div>`).join("");
+            detailEl.innerHTML = `
+          <div class="item">
+            <div style="font-size:18px"><b>${b.title}</b></div>
+            <div>Tác giả: ${b.author}</div>
+            <div>ISBN: ${b.isbn}</div>
+            <div>Thể loại: ${b.genre ?? "-"}</div>
+            <div>Mô tả: ${b.description ?? "-"}</div>
+            <div style="margin-top:8px"><b>Bản sao:</b><div class="list">${copiesHtml}</div></div>
+          </div>`;
+            actionsEl.style.display = "block";
+            updateBorrowButton(b);
+        }
+
+        function updateBorrowButton(b) {
+            const hasAvailable = b.copies.some(c => c.status === "Available");
+            const btn = document.getElementById("btnBorrow");
+            btn.disabled = !hasAvailable;
+            msg.textContent = hasAvailable ? "" : "Sách đã hết. Vui lòng chọn tựa khác hoặc thử lại sau.";
+        }
+
+        document.getElementById("btnSearch").onclick = async () => { await loadList(); };
+        document.getElementById("btnRefresh").onclick = async () => { await loadList(); if (currentBook) await showDetail(currentBook.id); };
+
+        document.getElementById("btnBorrow").onclick = async () => {
+            if (!currentBook) return;
+            const hasAvailable = currentBook.copies.some(c => c.status === "Available");
+            if (!hasAvailable) { msg.textContent = "Sách đã hết."; return; }
+            try {
+                const r = await loans("/loans/borrow", "POST", { bookId: currentBook.id });
+                msg.textContent = "Mượn thành công! Hạn trả: " + new Date(r.dueDate).toLocaleString();
+                await showDetail(currentBook.id);
+                await loadList();
+            } catch (e) { msg.textContent = e.message; }
+        };
+
+        // Poll 5s để cập nhật số lượng & chi tiết nếu đang mở
+        setInterval(async () => { try { await loadList(); if (currentBook) await showDetail(currentBook.id); } catch { } }, 5000);
+
+        loadList();
+    </script>
+</body>
+</html>

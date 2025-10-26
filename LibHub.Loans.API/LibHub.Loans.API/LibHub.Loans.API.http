@@ -1,0 +1,6 @@
+@LibHub.Loans.API_HostAddress = http://localhost:5064
+
+GET {{LibHub.Loans.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

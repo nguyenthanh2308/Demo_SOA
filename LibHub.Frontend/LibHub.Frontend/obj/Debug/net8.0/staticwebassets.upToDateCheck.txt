@@ -1,0 +1,8 @@
+wwwroot\admin.html
+wwwroot\api.js
+wwwroot\auth.js
+wwwroot\history.html
+wwwroot\index.html
+wwwroot\login.html
+wwwroot\register.html
+wwwroot\ui.css

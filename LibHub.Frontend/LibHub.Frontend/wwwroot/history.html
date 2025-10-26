@@ -1,0 +1,70 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>Lịch sử mượn - LibHub</title>
+    <link rel="stylesheet" href="ui.css" />
+</head>
+<body>
+    <header class="header"><div class="container" id="nav"></div></header>
+    <main class="container">
+        <div class="row" style="justify-content:space-between;align-items:center">
+            <h1 style="margin:0">Lịch sử mượn</h1>
+            <button id="btnReload">Làm mới</button>
+        </div>
+        <div id="notice" class="muted"></div>
+        <div id="list" class="list"></div>
+    </main>
+
+    <script type="module">
+        import { loans, getProfile } from "./api.js";
+        import { renderNavbar } from "./auth.js";
+        renderNavbar(document.getElementById("nav"));
+
+        const notice = document.getElementById("notice");
+        const list = document.getElementById("list");
+        document.getElementById("btnReload").onclick = () => loadHistory();
+
+        const me = getProfile();
+        if (!me) {
+            notice.textContent = "Hãy đăng nhập để xem lịch sử.";
+            list.innerHTML = "";
+        } else {
+            loadHistory();
+        }
+
+        async function loadHistory() {
+            if (!getProfile()) { notice.textContent = "Hãy đăng nhập để xem lịch sử."; list.innerHTML = ""; return; }
+            notice.textContent = "";
+            try {
+                const data = await loans("/loans/my");
+                list.innerHTML = "";
+                if (!data.length) { list.innerHTML = `<div class="muted">Chưa có lịch sử mượn.</div>`; return; }
+                for (const x of data) {
+                    const item = document.createElement("div");
+                    item.className = "item";
+                    item.innerHTML = `
+                <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+                  <div><b>${x.bookTitle}</b><br/><span class="muted">${x.borrowerName}</span></div>
+                  <span class="badge ${x.status === "Active" ? "ok" : "warn"}">${x.status}</span>
+                </div>
+                <div>Mượn: ${new Date(x.borrowDate).toLocaleString()}</div>
+                <div>Hạn: ${new Date(x.dueDate).toLocaleString()}</div>
+                ${x.status === "Active" ? `<div class="row" style="margin-top:8px"><button class="primary btnReturn" data-id="${x.id}">Trả sách</button></div>` : ""}`;
+                    list.appendChild(item);
+                }
+                list.querySelectorAll(".btnReturn").forEach(btn => {
+                    btn.onclick = async () => {
+                        try {
+                            await loans("/loans/return", "POST", { loanId: Number(btn.getAttribute("data-id")) });
+                            await loadHistory();
+                        } catch (e) { alert(e.message); }
+                    };
+                });
+            } catch (e) {
+                list.innerHTML = `<div class="muted">Không thể tải lịch sử: ${e.message}</div>`;
+            }
+        }
+    </script>
+</body>
+</html>

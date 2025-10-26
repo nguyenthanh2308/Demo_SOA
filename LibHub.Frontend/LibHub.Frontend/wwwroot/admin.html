@@ -1,0 +1,108 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>Admin - LibHub</title>
+    <link rel="stylesheet" href="ui.css" />
+</head>
+<body>
+    <header class="header"><div class="container" id="nav"></div></header>
+    <main class="container">
+        <h1>Quản trị sách</h1>
+
+        <section class="card">
+            <h2>Tạo sách mới</h2>
+            <div class="grid">
+                <input id="isbn" placeholder="ISBN" />
+                <input id="title" placeholder="Tiêu đề" />
+                <input id="author" placeholder="Tác giả" />
+                <input id="genre" placeholder="Thể loại" />
+            </div>
+            <textarea id="desc" placeholder="Mô tả"></textarea>
+            <div class="row"><button id="btnCreate" class="primary">Tạo</button><span id="msgCreate" class="muted"></span></div>
+        </section>
+
+        <section class="card">
+            <h2>Thêm/Bớt bản sao</h2>
+            <div class="row">
+                <input id="bookId" type="number" placeholder="BookId" />
+                <input id="count" type="number" placeholder="+ số lượng (âm để bớt)" />
+                <button id="btnCopies">Cập nhật</button>
+                <span id="msgCopies" class="muted"></span>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Danh sách sách</h2>
+            <div class="row">
+                <input id="search" placeholder="Từ khóa" />
+                <button id="btnSearch" class="primary">Tìm</button>
+                <button id="btnReload">Làm mới</button>
+            </div>
+            <div id="list" class="list"></div>
+        </section>
+    </main>
+
+    <script type="module">
+    import { books } from "./api.js";
+    import { requireAuth, renderNavbar } from "./auth.js";
+    renderNavbar(document.getElementById("nav"));
+    const me = requireAuth("Admin"); if (!me) throw new Error();
+
+    const listEl = document.getElementById("list");
+    async function loadList(){
+      const q = document.getElementById("search").value.trim();
+      const data = await books(`/books/search?q=${encodeURIComponent(q)}`);
+      listEl.innerHTML = "";
+      for (const b of data){
+        const it = document.createElement("div");
+        it.className = "item";
+        const badge = b.available>0 ? `<span class="badge ok">${b.available}/${b.total} available</span>` :
+                                      `<span class="badge warn">0/${b.total} available</span>`;
+        it.innerHTML = `<div><b>[${b.id}] ${b.title}</b> — ${b.author} | ISBN: ${b.isbn} ${badge}</div>`;
+        listEl.appendChild(it);
+      }
+    }
+    document.getElementById("btnSearch").onclick = loadList;
+    document.getElementById("btnReload").onclick = loadList;
+    setInterval(()=>loadList().catch(()=>{}), 5000);
+    loadList();
+
+    // Create book
+    document.getElementById("btnCreate").onclick = async () => {
+      const msg = document.getElementById("msgCreate"); msg.textContent = "";
+      try{
+        await books("/books","POST",{
+          isbn: isbn.value.trim(),
+          title: title.value.trim(),
+          author: author.value.trim(),
+          genre: genre.value.trim() || null,
+          description: desc.value.trim() || null
+        });
+        msg.textContent = "Đã tạo sách.";
+        isbn.value = title.value = author.value = genre.value = desc.value = "";
+        await loadList();
+      }catch(e){ msg.textContent = e.message; }
+    };
+
+    // Change copies
+    document.getElementById("btnCopies").onclick = async () => {
+      const msg = document.getElementById("msgCopies"); msg.textContent = "";
+      const id = Number(bookId.value), count = Number(countEl.value);
+      if (!id || !Number.isInteger(count)) { msg.textContent = "Nhập BookId & Count hợp lệ."; return; }
+      try{
+        await books(`/books/${id}/copies`,"POST",{ count });
+        msg.textContent = "Đã cập nhật copies.";
+        await loadList();
+      }catch(e){ msg.textContent = e.message; }
+    };
+    const isbn = document.getElementById("isbn");
+    const title = document.getElementById("title");
+    const author = document.getElementById("author");
+    const genre = document.getElementById("genre");
+    const desc = document.getElementById("desc");
+    const bookId = document.getElementById("bookId");
+    const countEl = document.getElementById("count");
+    </script>
+</body>
+</html>

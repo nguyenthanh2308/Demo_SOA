@@ -1,0 +1,45 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>Đăng nhập - LibHub</title>
+    <link rel="stylesheet" href="ui.css" />
+</head>
+<body>
+    <header class="header"><div class="container" id="nav"></div></header>
+    <main class="container">
+        <h1>Đăng nhập</h1>
+        <div class="card">
+            <div class="row">
+                <input id="email" placeholder="Email" />
+                <input id="password" type="password" placeholder="Mật khẩu" />
+            </div>
+            <div class="row">
+                <button id="btnLogin" class="primary">Đăng nhập</button>
+                <a href="register.html">Chưa có tài khoản? Đăng ký</a>
+            </div>
+            <p id="msg" class="muted"></p>
+        </div>
+    </main>
+
+    <script type="module">
+    import { users, saveSession } from "./api.js";
+    import { renderNavbar } from "./auth.js";
+    renderNavbar(document.getElementById("nav"));
+
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const msg = document.getElementById("msg");
+    const next = new URLSearchParams(location.search).get("next") || "index.html";
+
+    document.getElementById("btnLogin").onclick = async () => {
+      msg.textContent = "";
+      try{
+        const r = await users("/auth/login","POST",{ email: email.value.trim(), password: password.value });
+        saveSession({ userId:r.userId, name:r.name, email:r.email, role:r.role }, r.token);
+        location.href = next;
+      }catch(e){ msg.textContent = e.message || "Đăng nhập thất bại"; }
+    };
+    </script>
+</body>
+</html>
